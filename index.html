@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据可视化展示平台 - 10类图表完整实现</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="main-title">数据可视化展示平台</h1>
+                <p class="subtitle">完整覆盖10类专业数据图表 · 动态交互体验</p>
+            </div>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-category="all">全部图表</button>
+                <button class="tab-btn" data-category="scientific">科学分析</button>
+                <button class="tab-btn" data-category="business">商务统计</button>
+                <button class="tab-btn" data-category="comparison">对比分析</button>
+            </nav>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <div class="charts-grid" id="chartsGrid">
+                
+                <!-- 图表1: 气压强度二维分布图 -->
+                <div class="chart-card" data-category="scientific" data-chart-id="1">
+                    <div class="card-header">
+                        <h3 class="chart-title">气压强度二维分布图</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">散点图</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="pressureChart">
+                                    <option value="scatter">散点图</option>
+                                    <option value="bubble">气泡图</option>
+                                    <option value="heatmap">热力图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pressureChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">X轴范围:</span>
+                            <span class="info-value">0-4</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Y轴范围:</span>
+                            <span class="info-value">-2-2</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">气压强度:</span>
+                            <span class="info-value">-2.0-2.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表2: 正负坐标数据趋势图 -->
+                <div class="chart-card" data-category="scientific" data-chart-id="2">
+                    <div class="card-header">
+                        <h3 class="chart-title">正负坐标数据趋势图</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">折线+散点</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="trendChart">
+                                    <option value="line">折线图</option>
+                                    <option value="scatter">散点图</option>
+                                    <option value="area">面积图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">X轴范围:</span>
+                            <span class="info-value">-3-3</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Y轴范围:</span>
+                            <span class="info-value">-3-3</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">数据分布:</span>
+                            <span class="info-value">正负区间</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表3: 收益率随天数变化图 -->
+                <div class="chart-card" data-category="business" data-chart-id="3">
+                    <div class="card-header">
+                        <h3 class="chart-title">收益率随天数变化图</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">折线图</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="returnChart">
+                                    <option value="line">折线图</option>
+                                    <option value="bar">柱状图</option>
+                                    <option value="area">面积图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="returnChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">时间跨度:</span>
+                            <span class="info-value">1-10天</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">收益率范围:</span>
+                            <span class="info-value">-2%-3%</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">波动特性:</span>
+                            <span class="info-value">日间波动</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表4: 员工培训前后对比图 -->
+                <div class="chart-card" data-category="comparison" data-chart-id="4">
+                    <div class="card-header">
+                        <h3 class="chart-title">员工培训前后考核分数对比</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">双柱状图</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="trainingChart">
+                                    <option value="bar">柱状图</option>
+                                    <option value="line">折线图</option>
+                                    <option value="radar">雷达图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trainingChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">员工数量:</span>
+                            <span class="info-value">5人</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">分数范围:</span>
+                            <span class="info-value">55-90分</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">对比维度:</span>
+                            <span class="info-value">培训前后</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表5: 项目各阶段耗时统计图 -->
+                <div class="chart-card" data-category="business" data-chart-id="5">
+                    <div class="card-header">
+                        <h3 class="chart-title">项目各阶段耗时统计图</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">横向柱状图</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="projectChart">
+                                    <option value="horizontalBar">横向柱状图</option>
+                                    <option value="verticalBar">纵向柱状图</option>
+                                    <option value="pie">饼图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="projectChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">项目阶段:</span>
+                            <span class="info-value">5个阶段</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">耗时范围:</span>
+                            <span class="info-value">2-25天</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">总周期:</span>
+                            <span class="info-value">55天</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表6: 不同年龄段男女数据对比图 -->
+                <div class="chart-card" data-category="comparison" data-chart-id="6">
+                    <div class="card-header">
+                        <h3 class="chart-title">不同年龄段男女数据对比图</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">分组条形图</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="ageGenderChart">
+                                    <option value="groupedBar">分组柱状图</option>
+                                    <option value="stackedBar">堆叠柱状图</option>
+                                    <option value="line">折线图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="ageGenderChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">年龄段:</span>
+                            <span class="info-value">5个区间</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">数值范围:</span>
+                            <span class="info-value">-40-40</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">对比维度:</span>
+                            <span class="info-value">男女对比</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表7: 2023 Q4 客户转化漏斗图 -->
+                <div class="chart-card" data-category="business" data-chart-id="7">
+                    <div class="card-header">
+                        <h3 class="chart-title">2023 Q4 客户转化漏斗图</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">漏斗图</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="funnelChart">
+                                    <option value="bar">柱状图</option>
+                                    <option value="line">折线图</option>
+                                    <option value="pie">饼图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="funnelChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">转化阶段:</span>
+                            <span class="info-value">5个阶段</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">转化率:</span>
+                            <span class="info-value">100%→4%</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">时间周期:</span>
+                            <span class="info-value">2023 Q4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表8: 收支金额分类统计图 -->
+                <div class="chart-card" data-category="business" data-chart-id="8">
+                    <div class="card-header">
+                        <h3 class="chart-title">收支金额分类统计图</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">环形图</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="budgetChart">
+                                    <option value="doughnut">环形图</option>
+                                    <option value="pie">饼图</option>
+                                    <option value="bar">柱状图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">收支类型:</span>
+                            <span class="info-value">6种类别</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">金额范围:</span>
+                            <span class="info-value">1000-10000</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">总计金额:</span>
+                            <span class="info-value">28500元</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表9: A-F类别数值对比图 -->
+                <div class="chart-card" data-category="comparison" data-chart-id="9">
+                    <div class="card-header">
+                        <h3 class="chart-title">A-F类别数值对比图表</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">柱状图</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="categoryChart">
+                                    <option value="bar">柱状图</option>
+                                    <option value="line">折线图</option>
+                                    <option value="radar">雷达图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">类别数量:</span>
+                            <span class="info-value">A-F 6个类别</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">数值范围:</span>
+                            <span class="info-value">0-120</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">最高值:</span>
+                            <span class="info-value">115</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表10: 时间分配占比图 -->
+                <div class="chart-card" data-category="comparison" data-chart-id="10">
+                    <div class="card-header">
+                        <h3 class="chart-title">时间分配占比图表</h3>
+                        <div class="header-controls">
+                            <span class="chart-badge">雷达图</span>
+                            <div class="chart-type-selector">
+                                <select class="type-select" data-chart="timeChart">
+                                    <option value="radar">雷达图</option>
+                                    <option value="pie">饼图</option>
+                                    <option value="bar">柱状图</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="timeChart"></canvas>
+                    </div>
+                    <div class="chart-info">
+                        <div class="info-item">
+                            <span class="info-label">活动类型:</span>
+                            <span class="info-value">4种活动</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">占比方式:</span>
+                            <span class="info-value">百分比</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">总计:</span>
+                            <span class="info-value">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 数据可视化展示平台</p>
+                <p>完整覆盖10类专业图表 · 现代化数据可视化解决方案</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

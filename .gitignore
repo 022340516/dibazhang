@@ -1,0 +1,233 @@
+# ===== 操作系统生成的文件 =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===== 编辑器和IDE生成的文件 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# ===== 日志文件 =====
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== 依赖目录 =====
+node_modules/
+jspm_packages/
+
+# ===== 构建输出目录 =====
+dist/
+build/
+out/
+target/
+bin/
+obj/
+
+# ===== 临时文件 =====
+*.tmp
+*.temp
+.cache/
+*.pid
+*.seed
+*.pid.lock
+
+# ===== 可选的npm缓存目录 =====
+.npm
+.eslintcache
+
+# ===== 可选的REPL历史文件 =====
+.node_repl_history
+
+# ===== 输出的npm包 =====
+*.tgz
+
+# ===== Yarn完整性文件 =====
+.yarn-integrity
+
+# ===== parcel-bundler缓存 =====
+.cache
+.parcel-cache
+
+# ===== next.js构建输出 =====
+.next
+
+# ===== nuxt.js构建输出 =====
+.nuxt
+
+# ===== vuepress构建输出 =====
+.vuepress/dist
+
+# ===== Serverless目录 =====
+.serverless
+
+# ===== FuseBox缓存 =====
+.fusebox/
+
+# ===== DynamoDB本地文件 =====
+.dynamodb/
+
+# ===== TernJS端口文件 =====
+.tern-port
+
+# ===== 存储备份的文件 =====
+*.bak
+*.backup
+*.old
+
+# ===== 大型媒体文件 =====
+*.mp4
+*.tiff
+*.avi
+*.mov
+*.wmv
+*.flv
+*.webm
+*.wav
+*.mp3
+
+# ===== 数据库文件 =====
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== 配置文件（如果包含敏感信息） =====
+config.local.js
+config.local.json
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ===== 文档生成的文件 =====
+_docs/
+site/
+
+# ===== 覆盖率报告 =====
+coverage/
+*.lcov
+
+# ===== nyc测试覆盖率 =====
+.nyc_output
+
+# ===== Grunt中间和输出目录 =====
+.grunt
+
+# ===== Bower依赖目录 =====
+bower_components
+
+# ===== node-waf配置 =====
+.lock-wscript
+
+# ===== 编译的二进制插件 =====
+build/Release
+
+# ===== 依赖目录 =====
+jspm_packages/
+
+# ===== TypeScript v1声明文件 =====
+typings/
+
+# ===== 可选的npm缓存目录 =====
+.npm
+
+# ===== 可选的eslint缓存 =====
+.eslintcache
+
+# ===== Microbundle缓存 =====
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# ===== 可选的REPL历史文件 =====
+.node_repl_history
+
+# ===== 软件包的输出目录 =====
+*.tgz
+
+# ===== Yarn完整性文件 =====
+.yarn-integrity
+
+# ===== parcel-bundler缓存 =====
+.cache
+.parcel-cache
+
+# ===== Next.js构建输出 =====
+.next
+
+# ===== Nuxt.js构建/生成输出 =====
+.nuxt
+dist
+
+# ===== Gatsby文件 =====
+.cache/
+public
+
+# ===== Storybook构建输出 =====
+.out
+.storybook-out
+
+# ===== 临时文件夹 =====
+tmp/
+temp/
+
+# ===== Editor directories and files =====
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ===== 排除原始数据文件（可选，根据需要调整） =====
+# *.ipynb
+# *.pdf
+# 如果需要保留这些文件在版本控制中，请注释掉上面两行
+
+# ===== 图表生成的临时文件 =====
+*.chart.js.temp
+chart-data-*.json
+
+# ===== 测试文件 =====
+test-results/
+coverage/
+
+# ===== 开发服务器日志 =====
+dev-server.log
+webpack-dev-server.log
+
+# ===== 备份文件 =====
+*~
+*.orig
+*.rej
+
+# ===== 压缩文件 =====
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# ===== 项目特定文件 =====
+# 如果有需要忽略的项目特定文件，请在这里添加
+# 例如：
+# local-config.js
+# secret-keys.json
